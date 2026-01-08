@@ -1,0 +1,12 @@
+# 로그인 테스트 스크립트
+# ClientTestTool에서 실행할 기본 로그인 테스트
+
+connect localhost 8080
+sleep 100
+login testuser testpass123
+expect 5000
+sleep 100
+logout
+expect 5001
+sleep 100
+disconnect

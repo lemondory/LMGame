@@ -1,0 +1,41 @@
+cmake_minimum_required(VERSION 3.15)
+project(NetworkLib VERSION 1.0.0 LANGUAGES CXX)
+
+# 소스 파일
+set(NETWORKLIB_SOURCES
+    # src/Session.cpp
+    # src/TcpServer.cpp
+    # src/PacketHandler.cpp
+    # src/Buffer.cpp
+)
+
+# 헤더 파일
+set(NETWORKLIB_HEADERS
+    # include/NetworkLib/Session.h
+    # include/NetworkLib/TcpServer.h
+    # include/NetworkLib/PacketHandler.h
+    # include/NetworkLib/Protocol.h
+    # include/NetworkLib/Buffer.h
+)
+
+# 정적 라이브러리 생성 (현재는 헤더 온리 인터페이스)
+add_library(NetworkLib INTERFACE)
+
+# 인클루드 디렉터리 설정
+target_include_directories(NetworkLib INTERFACE
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${ASIO_INCLUDE_DIR}
+)
+
+# Common 라이브러리 링크
+target_link_libraries(NetworkLib INTERFACE Common)
+
+# Windows 소켓 라이브러리
+if(WIN32)
+    target_link_libraries(NetworkLib INTERFACE ws2_32 wsock32)
+endif()
+
+# C++ 표준
+target_compile_features(NetworkLib INTERFACE cxx_std_17)
+
+message(STATUS "NetworkLib configured")

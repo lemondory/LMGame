@@ -1,0 +1,34 @@
+{
+  "server": {
+    "name": "GameServer",
+    "version": "1.0.0",
+    "port": 8080,
+    "max_connections": 1000,
+    "io_threads": 4,
+    "timeout_seconds": 30
+  },
+  "game": {
+    "tick_rate": 20,
+    "max_rooms": 100,
+    "max_players_per_room": 50,
+    "enable_heartbeat": true,
+    "heartbeat_interval_seconds": 30
+  },
+  "logging": {
+    "level": "info",
+    "file": "logs/server.log",
+    "console": true,
+    "max_file_size_mb": 10,
+    "max_files": 5
+  },
+  "database": {
+    "enabled": false,
+    "type": "mysql",
+    "host": "localhost",
+    "port": 3306,
+    "database": "gamedb",
+    "username": "root",
+    "password": "",
+    "pool_size": 10
+  }
+}

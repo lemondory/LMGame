@@ -1,0 +1,18 @@
+# 스트레스 테스트 스크립트
+# 부하 테스트용 - 여러 클라이언트가 동시에 실행
+
+connect localhost 8080
+sleep 50
+login user_{ID} password123
+expect 5000
+sleep 100
+join_room 101
+expect 6000
+sleep 200
+send_chat "Hello from user {ID}"
+sleep 500
+leave_room
+expect 6001
+sleep 100
+logout
+disconnect
