@@ -7,15 +7,19 @@
 
 namespace lm::common {
 
-/// 패킷 헤더 구조
-/// 모든 패킷의 앞에 붙는 공통 헤더
+/// 패킷 크기 제한
+constexpr uint16_t MIN_PACKET_SIZE = sizeof(uint16_t) * 2;  // size + id = 4 bytes
+constexpr uint16_t MAX_PACKET_SIZE = 8192;  // 8KB
+constexpr uint32_t MAX_INCOMPLETE_DATA_SIZE = 32768;  // 32KB
+
+/// 패킷 헤더
 #pragma pack(push, 1)
 struct PacketHeader {
-    uint16_t size;      // 헤더 포함 전체 패킷 크기
-    PacketId id;        // 패킷 ID
+    uint16_t size;  // 전체 패킷 크기 (헤더 포함)
+    uint16_t id;    // 패킷 ID
     
-    PacketHeader() : size(0), id(PacketId::ERROR_RESPONSE) {}
-    PacketHeader(uint16_t s, PacketId i) : size(s), id(i) {}
+    PacketHeader() : size(0), id(static_cast<uint16_t>(PacketId::ERROR_RESPONSE)) {}
+    PacketHeader(uint16_t s, uint16_t i) : size(s), id(i) {}
 };
 #pragma pack(pop)
 
@@ -41,14 +45,14 @@ public:
     /// 패킷 ID 설정
     void SetPacketId(PacketId id) {
         auto* header = GetHeader();
-        header->id = id;
+        header->id = static_cast<uint16_t>(id);
         UpdateSize();
     }
     
     /// 패킷 ID 가져오기
     PacketId GetPacketId() const {
         const auto* header = GetHeader();
-        return header->id;
+        return static_cast<PacketId>(header->id);
     }
     
     /// 패킷 크기 가져오기

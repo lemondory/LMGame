@@ -11,6 +11,7 @@ set(COMMON_HEADERS
     include/Common/Packet.h
     include/Common/PacketId.h
     include/Common/Logger.h
+    include/Common/ObjectPool.h
 )
 
 # 정적 라이브러리 생성

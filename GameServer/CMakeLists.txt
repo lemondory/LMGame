@@ -4,6 +4,8 @@ project(GameServer VERSION 1.0.0 LANGUAGES CXX)
 # 소스 파일
 set(GAMESERVER_SOURCES
     src/main.cpp
+    src/ZoneThread.cpp
+    src/ZoneManager.cpp
     # src/GameSession.cpp
     # src/Player.cpp
     # src/Room.cpp
@@ -14,6 +16,11 @@ set(GAMESERVER_SOURCES
 
 # 헤더 파일
 set(GAMESERVER_HEADERS
+    include/GameServer/ZoneTypes.h
+    include/GameServer/ZoneThread.h
+    include/GameServer/ZoneManager.h
+    include/GameServer/PlayerInfo.h
+    include/GameServer/PacketCallback.h
     # include/GameServer/GameSession.h
     # include/GameServer/Player.h
     # include/GameServer/Room.h
@@ -28,6 +35,7 @@ add_executable(GameServer ${GAMESERVER_SOURCES})
 # 인클루드 디렉터리
 target_include_directories(GameServer PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_SOURCE_DIR}/NetworkLib/include
 )
 
 # 라이브러리 링크

@@ -1,4 +1,5 @@
 #include "NetworkLib/TcpServer.h"
+#include "GameServer/ZoneManager.h"
 #include "Common/Logger.h"
 
 using namespace lm::common;
@@ -8,7 +9,11 @@ namespace lm::net {
 TcpServer::TcpServer(asio::io_context& ioContext, uint16_t port)
     : _ioContext(ioContext)
     , _acceptor(ioContext, asio::ip::tcp::endpoint(asio::ip::tcp::v4(), port))
-    , _isRunning(false) {
+    , _isRunning(false)
+    , _zoneManager(nullptr) {
+    
+    // SO_REUSEADDR 설정 (서버 재시작 시 즉시 포트 재사용)
+    _acceptor.set_option(asio::socket_base::reuse_address(true));
     
     LogI("[TcpServer] Created on port {}", port);
 }
@@ -52,6 +57,25 @@ void TcpServer::DoAccept() {
                 
                 // 새 세션 생성
                 auto session = std::make_shared<Session>(std::move(socket));
+                uint64_t sessionId = session->GetSessionId();
+                
+                // ZoneManager에 Session 등록
+                if (_zoneManager) {
+                    _zoneManager->RegisterSession(sessionId, session);
+                    
+                    // 패킷 라우터 설정
+                    session->SetPacketRouter([this](uint64_t sid, const lm::common::Packet& packet) {
+                        // TODO: 플레이어의 실제 Zone 찾기
+                        // 현재는 로비로 고정
+                        constexpr uint32_t ZONE_LOBBY = 1;
+                        
+                        auto* zone = _zoneManager->GetZone(ZONE_LOBBY);
+                        if (zone) {
+                            zone->EnqueuePacket(sid, packet);
+                        }
+                    });
+                }
+                
                 _sessions.insert(session);
                 session->Start();
                 

@@ -11,6 +11,8 @@ set(NETWORKLIB_SOURCES
 set(NETWORKLIB_HEADERS
     include/NetworkLib/Session.h
     include/NetworkLib/TcpServer.h
+    include/NetworkLib/WorkerThreadPool.h
+    include/NetworkLib/PacketQueue.h
 )
 
 # 정적 라이브러리 생성
@@ -20,6 +22,7 @@ add_library(NetworkLib STATIC ${NETWORKLIB_SOURCES} ${NETWORKLIB_HEADERS})
 target_include_directories(NetworkLib PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
     ${ASIO_INCLUDE_DIR}
+    ${CMAKE_SOURCE_DIR}/GameServer/include
 )
 
 # Common 라이브러리 링크

@@ -5,6 +5,11 @@
 #include <set>
 #include "Session.h"
 
+// Forward declaration
+namespace lm::game {
+    class ZoneManager;
+}
+
 namespace lm::net {
 
 /// TCP 서버 클래스
@@ -19,6 +24,11 @@ public:
     
     /// 서버 중지
     void Stop();
+    
+    /// ZoneManager 설정
+    void SetZoneManager(lm::game::ZoneManager* zoneManager) {
+        _zoneManager = zoneManager;
+    }
     
     /// 실행 중 여부
     bool IsRunning() const { return _isRunning; }
@@ -38,6 +48,7 @@ private:
     bool _isRunning;
     
     std::set<std::shared_ptr<Session>> _sessions;
+    lm::game::ZoneManager* _zoneManager;
 };
 
 } // namespace lm::net
